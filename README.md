@@ -13,12 +13,12 @@ ETL pipeline orchestration for statistical analysis of Hacktoberfest contributio
 * Valid PRs are
   * to repositories with the `hacktoberfest` topic or have the `hacktoberfest-accepted` label 
   * created between `YYYY-09-30-10:00:00` and `YYYY-11-01-14:00:00` UTC
-  * not be labeled either `spam` or `invalid` if not labelled `hacktoberfest-accepted`
-  * not be a draft PR
-* Excludes PR review acceptance criteria on assumption of being approved if all code owners accept
+  * not labeled either `spam` or `invalid` iff also not labelled `hacktoberfest-accepted`
+  * not a draft PR
+* Excludes PR review acceptance criteria on assumption of being met if the PR is approved
 * Does not account for PR disqualification aside for PR labels `spam` and `invalid`
 * Assumes included repositories meet other requirements to be valid for Hacktoberfest
-  * includes fork repos, owned by PR creators or not, assuming they meet acceptance criteria
+  * includes fork repos, owned by PR creators or not, assuming they qualify for Hacktoberfest
   * accepted PR data for repos removed following API-fetching remain included in the statistics
 
 ## Instructions
