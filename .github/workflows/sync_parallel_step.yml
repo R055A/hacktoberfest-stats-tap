@@ -79,10 +79,14 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
+
+          YEAR=$(date -u +%Y)
           mkdir -p files
+          mkdir -p files/${YEAR}
+
           mapfile -t hfsec < <(find _aggregate -type f -name '*.hfsec')
           if ((${#hfsec[@]})); then
-            mv -f "${hfsec[@]}" files/
+            mv -f "${hfsec[@]}" files/${YEAR}
           fi
 
       - name: Configure args
@@ -138,7 +142,7 @@ jobs:
           STEP: ${{ inputs.step }}
           SLEEP_S: ${{ secrets.SLEEP_S }}
         run: |
-          python hack_stats_data.py \
+          python hack_stats_etl_pipeline.py \
             --month "$MONTH" --day "$DAY" --hour "$HOUR" \
             --job "${JOB_ID}" --jobs "${NUM_JOBS}" --step "${STEP}"
 
@@ -150,8 +154,11 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
+
+          YEAR=$(date -u +%Y)
           mkdir -p "out/step_${STEP}_job_${JOB_ID}"
-          matches=(files/step_${STEP}_job_$((10#$JOB_ID - 1))*.hfsec)
+
+          matches=(files/${YEAR}/step_${STEP}_job_$((10#$JOB_ID - 1))*.hfsec)
           if ((${#matches[@]})); then
             cp -f "${matches[@]}" "out/step_${STEP}_job_${JOB_ID}/"
           fi
@@ -175,7 +182,9 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          git add files/*.csv files/*.json || true
+
+          YEAR=$(date -u +%Y)
+          git add files/${YEAR}/*.csv files/${YEAR}/*.json || true
           if ! git diff --cached --quiet; then
             git config user.name "Adam Ross"
             git config user.email "14985050+R055A@users.noreply.github.com"
