@@ -1,24 +1,25 @@
-# GitHub Hacktoberfest Stats "Tap"
+# GitHub Hacktoberfest Statistics Orchestration
 
-> Not for code contributions - the source code is remote.
-
-Orchestrate ETL and data processing pipeline for Hacktoberfest GitHub PR statistical analysis:
-* Regularly between `YYYY-09-30-10:00:00` and `YYYY-11-01-14:00:00` UTC for 
-  * valid PRs merged to repos
-  * accepted valid PRs not merged to repos
+ETL pipeline orchestration for statistical analysis of Hacktoberfest contributions to GitHub
+* Regularly between `YYYY-09-30-10:00:00` and `YYYY-11-01-14:00:00` UTC for
+  * created PRs
+  * accepted PRs
+* Accepted PRs are
+  * valid
+  * between `YYYY-09-30-10:00:00` and `YYYY-11-01-14:00:00` UTC
+  * either
+    * merged, or
+    * open and labeled with `hacktoberfest-accepted`
 * Valid PRs are
-  * to repositories with the `hacktoberfest` topic or have the `hacktoberfest-accepted` label, and 
-  * created between `YYYY-09-30-10:00:00` and `YYYY-11-01-14:00:00` UTC, and
-  * not be labelled either `spam` or `invalid` if not labelled `hacktoberfest-accepted`, and
-  * not a draft PR
-* Accepted PRs must be valid and, between `YYYY-09-30-10:00:00` and `YYYY-11-01-14:00:00` UTC, either
-  * merged, or
-  * open and labelled with `hacktoberfest-accepted`
-* Excludes PR review acceptance criteria on assumption of being merged if all code owners approve
+  * to repositories with the `hacktoberfest` topic or have the `hacktoberfest-accepted` label 
+  * created between `YYYY-09-30-10:00:00` and `YYYY-11-01-14:00:00` UTC
+  * not be labeled either `spam` or `invalid` if not labelled `hacktoberfest-accepted`
+  * not be a draft PR
+* Excludes PR review acceptance criteria on assumption of being approved if all code owners accept
 * Does not account for PR disqualification aside for PR labels `spam` and `invalid`
-* Assumes included repositories meet other requirements to be valid for hacktoberfest
+* Assumes included repositories meet other requirements to be valid for Hacktoberfest
   * includes fork repos, owned by PR creators or not, assuming they meet acceptance criteria
-  * accepted PR data for repos removed following API-fetching day(s) will be included in the stats 
+  * accepted PR data for repos removed following API-fetching remain included in the statistics
 
 ## Instructions
 
@@ -37,3 +38,9 @@ Orchestrate ETL and data processing pipeline for Hacktoberfest GitHub PR statist
     ```python
     base64.urlsafe_b64encode(key=os.urandom(32)).decode()
     ```
+
+## Examples
+
+![](files/2025/2025_prs.png)
+
+![](files/2025/2025_languages.png)
